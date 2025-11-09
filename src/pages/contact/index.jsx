@@ -1,14 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { Helmet } from 'react-helmet';
-import Header from '../../components/ui/Header';
-import Button from '../../components/ui/Button';
-import Icon from '../../components/AppIcon';
-import BudgetSlider from './components/BudgetSlider';
-import ProjectTypeSelector from './components/ProjectTypeSelector';
-import TimelineSelector from './components/TimelineSelector';
-import ContactForm from './components/ContactForm';
-import ProgressIndicator from './components/ProgressIndicator';
-import SuccessMessage from './components/SuccessMessage';
+import React, { useState, useEffect } from "react";
+import { Helmet } from "react-helmet";
+import Header from "../../components/ui/Header";
+import Button from "../../components/ui/Button";
+import Icon from "../../components/AppIcon";
+import BudgetSlider from "./components/BudgetSlider";
+import ProjectTypeSelector from "./components/ProjectTypeSelector";
+import TimelineSelector from "./components/TimelineSelector";
+import ContactForm from "./components/ContactForm";
+import ProgressIndicator from "./components/ProgressIndicator";
+import SuccessMessage from "./components/SuccessMessage";
 
 const Contact = () => {
   const [currentStep, setCurrentStep] = useState(1);
@@ -18,96 +18,100 @@ const Contact = () => {
     // Project details
     projectTypes: [],
     budget: 25000,
-    timeline: '',
-    
+    timeline: "",
+
     // Contact information
-    firstName: '',
-    lastName: '',
-    email: '',
-    company: '',
-    phone: '',
-    website: '',
-    message: ''
+    firstName: "",
+    lastName: "",
+    email: "",
+    company: "",
+    phone: "",
+    website: "",
+    message: "",
   });
   const [errors, setErrors] = useState({});
 
   const steps = [
     {
       id: 1,
-      title: 'Project Type',
-      description: 'Tell us what kind of project you have in mind',
-      estimatedTime: '1 minute',
-      component: 'ProjectTypeSelector'
+      title: "Project Type",
+      description: "Tell us what kind of project you have in mind",
+      estimatedTime: "1 minute",
+      component: "ProjectTypeSelector",
     },
     {
       id: 2,
-      title: 'Budget & Timeline',
-      description: 'Help us understand your investment range and timeline',
-      estimatedTime: '2 minutes',
-      component: 'BudgetTimeline'
+      title: "Budget & Timeline",
+      description: "Help us understand your investment range and timeline",
+      estimatedTime: "2 minutes",
+      component: "BudgetTimeline",
     },
     {
       id: 3,
-      title: 'Contact Details',
-      description: 'Share your information so we can get in touch',
-      estimatedTime: '3 minutes',
-      component: 'ContactForm'
-    }
+      title: "Contact Details",
+      description: "Share your information so we can get in touch",
+      estimatedTime: "3 minutes",
+      component: "ContactForm",
+    },
   ];
 
   // Save form progress to localStorage
   useEffect(() => {
-    const savedData = localStorage.getItem('brandforge-contact-form');
+    const savedData = localStorage.getItem("brandforge-contact-form");
     if (savedData) {
       try {
         const parsed = JSON.parse(savedData);
-        setFormData(prev => ({ ...prev, ...parsed }));
+        setFormData((prev) => ({ ...prev, ...parsed }));
       } catch (error) {
-        console.error('Error loading saved form data:', error);
+        console.error("Error loading saved form data:", error);
       }
     }
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('brandforge-contact-form', JSON.stringify(formData));
+    localStorage.setItem("brandforge-contact-form", JSON.stringify(formData));
   }, [formData]);
 
   const validateStep = (step) => {
     const stepErrors = {};
-    
+
     switch (step) {
       case 1:
         if (formData?.projectTypes?.length === 0) {
-          stepErrors.projectTypes = 'Please select at least one project type';
+          stepErrors.projectTypes = "Please select at least one project type";
         }
         break;
       case 2:
         if (!formData?.timeline) {
-          stepErrors.timeline = 'Please select your preferred timeline';
+          stepErrors.timeline = "Please select your preferred timeline";
         }
         break;
       case 3:
-        if (!formData?.firstName?.trim()) stepErrors.firstName = 'First name is required';
-        if (!formData?.lastName?.trim()) stepErrors.lastName = 'Last name is required';
+        if (!formData?.firstName?.trim())
+          stepErrors.firstName = "First name is required";
+        if (!formData?.lastName?.trim())
+          stepErrors.lastName = "Last name is required";
         if (!formData?.email?.trim()) {
-          stepErrors.email = 'Email is required';
+          stepErrors.email = "Email is required";
         } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/?.test(formData?.email)) {
-          stepErrors.email = 'Please enter a valid email address';
+          stepErrors.email = "Please enter a valid email address";
         }
-        if (!formData?.company?.trim()) stepErrors.company = 'Company name is required';
-        if (!formData?.phone?.trim()) stepErrors.phone = 'Phone number is required';
+        if (!formData?.company?.trim())
+          stepErrors.company = "Company name is required";
+        if (!formData?.phone?.trim())
+          stepErrors.phone = "Phone number is required";
         break;
       default:
         break;
     }
-    
+
     return stepErrors;
   };
 
   const handleNext = () => {
     const stepErrors = validateStep(currentStep);
     setErrors(stepErrors);
-    
+
     if (Object.keys(stepErrors)?.length === 0) {
       if (currentStep < steps?.length) {
         setCurrentStep(currentStep + 1);
@@ -125,28 +129,30 @@ const Contact = () => {
   const handleFormSubmit = async (contactData) => {
     setIsSubmitting(true);
     setErrors({});
-    
+
     try {
       // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
       // Clear saved form data
-      localStorage.removeItem('brandforge-contact-form');
-      
+      localStorage.removeItem("brandforge-contact-form");
+
       setIsSubmitted(true);
-      
+
       // Scroll to top
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
-      setErrors({ submit: 'Something went wrong. Please try again or contact us directly.' });
+      setErrors({
+        submit:
+          "Something went wrong. Please try again or contact us directly.",
+      });
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const updateFormData = (updates) => {
-    setFormData(prev => ({ ...prev, ...updates }));
+    setFormData((prev) => ({ ...prev, ...updates }));
     setErrors({});
   };
 
@@ -154,9 +160,72 @@ const Contact = () => {
     return (
       <>
         <Helmet>
-          <title>Brief Received - Plevate</title>
-          <meta name="description" content="Thank you for your project brief. We'll be in touch within 24 hours to discuss your brand transformation." />
+          {/* Basic SEO */}
+          <title>Start a Brand Brief | Contact Plevate</title>
+          <meta
+            name="description"
+            content="Ready to make your brand impossible to ignore? Start your brand brief with Plevate — transparent pricing, timeline clarity, and expert strategy insights."
+          />
+          <meta
+            name="keywords"
+            content="plevate contact, start brand brief, branding agency contact, design project quote, brand strategy, digital experience, creative agency"
+          />
+
+          {/* Canonical URL */}
+          <link rel="canonical" href="https://www.plevate.com/contact" />
+
+          {/* Open Graph (for social sharing) */}
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content="https://www.plevate.com/contact" />
+          <meta property="og:title" content="Start a Brand Brief | Plevate" />
+          <meta
+            property="og:description"
+            content="Start your brand brief with Plevate — a brutalist design agency that helps brands become impossible to ignore."
+          />
+          <meta
+            property="og:image"
+            content="https://www.plevate.com/og-image.jpg"
+          />
+
+          {/* Twitter Card */}
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content="Start a Brand Brief | Plevate" />
+          <meta
+            name="twitter:description"
+            content="Let's discuss your project goals and create a design strategy that transforms your brand."
+          />
+          <meta
+            name="twitter:image"
+            content="https://www.plevate.com/og-image.jpg"
+          />
+
+          {/* Structured Data (JSON-LD for rich snippets) */}
+          <script type="application/ld+json">
+            {`
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "name": "Start a Brand Brief | Plevate",
+        "url": "https://www.plevate.com/contact",
+        "description": "Ready to make your brand impossible to ignore? Start your project brief with Plevate.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Plevate",
+          "url": "https://www.plevate.com",
+          "logo": "https://www.plevate.com/logo.png"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+1-555-123-4567",
+          "contactType": "customer support",
+          "email": "hello@plevate.com",
+          "areaServed": "Worldwide"
+        }
+      }
+    `}
+          </script>
         </Helmet>
+
         <div className="min-h-screen bg-background">
           <Header />
           <main className="pt-20 pb-16 px-6 lg:px-8">
@@ -210,13 +279,75 @@ const Contact = () => {
   return (
     <>
       <Helmet>
-        <title>Start a Brief - Brand Forge</title>
-        <meta name="description" content="Ready to make your brand impossible to ignore? Start your project brief with transparent budget planning and timeline discussion." />
-        <meta name="keywords" content="brand agency contact, project brief, brand consultation, design quote" />
+        {/* Basic SEO */}
+        <title>Start a Brand Brief | Contact Plevate</title>
+        <meta
+          name="description"
+          content="Ready to make your brand impossible to ignore? Start your brand brief with Plevate — transparent pricing, timeline clarity, and expert strategy insights."
+        />
+        <meta
+          name="keywords"
+          content="plevate contact, start brand brief, branding agency contact, design project quote, brand strategy, digital experience, creative agency"
+        />
+
+        {/* Canonical URL */}
+        <link rel="canonical" href="https://www.plevate.com/contact" />
+
+        {/* Open Graph (for social sharing) */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.plevate.com/contact" />
+        <meta property="og:title" content="Start a Brand Brief | Plevate" />
+        <meta
+          property="og:description"
+          content="Start your brand brief with Plevate — a brutalist design agency that helps brands become impossible to ignore."
+        />
+        <meta
+          property="og:image"
+          content="https://www.plevate.com/og-image.jpg"
+        />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Start a Brand Brief | Plevate" />
+        <meta
+          name="twitter:description"
+          content="Let's discuss your project goals and create a design strategy that transforms your brand."
+        />
+        <meta
+          name="twitter:image"
+          content="https://www.plevate.com/og-image.jpg"
+        />
+
+        {/* Structured Data (JSON-LD for rich snippets) */}
+        <script type="application/ld+json">
+          {`
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "name": "Start a Brand Brief | Plevate",
+        "url": "https://www.plevate.com/contact",
+        "description": "Ready to make your brand impossible to ignore? Start your project brief with Plevate.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Plevate",
+          "url": "https://www.plevate.com",
+          "logo": "https://www.plevate.com/logo.png"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+1-555-123-4567",
+          "contactType": "customer support",
+          "email": "hello@plevate.com",
+          "areaServed": "Worldwide"
+        }
+      }
+    `}
+        </script>
       </Helmet>
+
       <div className="min-h-screen bg-background">
         <Header />
-        
+
         <main className="pt-20 pb-16">
           {/* Hero Section */}
           <section className="px-6 lg:px-8 py-12 border-b-2 border-concrete">
@@ -227,10 +358,12 @@ const Contact = () => {
                   <span className="block text-accent">Brand Brief</span>
                 </h1>
                 <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                  Ready to make your brand impossible to ignore? Let's discuss your project with complete transparency about investment and timeline.
+                  Ready to make your brand impossible to ignore? Let's discuss
+                  your project with complete transparency about investment and
+                  timeline.
                 </p>
               </div>
-              
+
               {/* Trust Indicators */}
               <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-muted-foreground">
                 <div className="flex items-center space-x-2">
@@ -278,7 +411,7 @@ const Contact = () => {
                     >
                       Previous Step
                     </Button>
-                    
+
                     <Button
                       variant="default"
                       onClick={handleNext}
@@ -286,7 +419,9 @@ const Contact = () => {
                       iconPosition="right"
                       className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold border-2 border-accent brutalist-shadow hover:shadow-none transition-all duration-300"
                     >
-                      {currentStep === steps?.length ? 'Review & Submit' : 'Next Step'}
+                      {currentStep === steps?.length
+                        ? "Review & Submit"
+                        : "Next Step"}
                     </Button>
                   </div>
                 )}
@@ -300,17 +435,17 @@ const Contact = () => {
                 <p className="text-sm text-muted-foreground mb-4">
                   Our team is here to help you through the process
                 </p>
-                
+
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a 
+                  <a
                     href="mailto:hello@brandforge.agency"
                     className="inline-flex items-center space-x-2 text-sm text-accent hover:text-accent/80 transition-colors duration-300"
                   >
                     <Icon name="Mail" size={16} />
                     <span>hello@brandforge.agency</span>
                   </a>
-                  
-                  <a 
+
+                  <a
                     href="tel:+15551234567"
                     className="inline-flex items-center space-x-2 text-sm text-accent hover:text-accent/80 transition-colors duration-300"
                   >
@@ -327,7 +462,8 @@ const Contact = () => {
         <footer className="border-t-2 border-concrete bg-card px-6 lg:px-8 py-8">
           <div className="max-w-4xl mx-auto text-center">
             <p className="text-sm text-muted-foreground">
-              © {new Date()?.getFullYear()} Plevate. Making brands impossible to ignore since 2018.
+              © {new Date()?.getFullYear()} Plevate. Making brands impossible to
+              ignore since 2018.
             </p>
           </div>
         </footer>
