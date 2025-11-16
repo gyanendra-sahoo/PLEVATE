@@ -9,7 +9,7 @@ const WorkShowcase = () => {
     {
       id: 1,
       title: "TECHFLOW REBRAND",
-      category: "FINTECH",
+      category: "AUTOMOBILES",
       image: "https://images.unsplash.com/photo-1717037536218-abb38d2305a9",
       alt: "Modern fintech interface design with clean typography and data visualization",
     },

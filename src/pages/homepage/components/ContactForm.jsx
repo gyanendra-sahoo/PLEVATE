@@ -44,21 +44,21 @@ const ContactForm = () => {
                 <div>
                   <div className="text-xs sm:text-sm font-black text-accent mb-1">EMAIL</div>
                   <div className="brutalist-text text-foreground text-sm sm:text-base">
-                    hello@brandforge.com
+                    plevate0001@gmail.com
                   </div>
                 </div>
 
                 <div>
                   <div className="text-xs sm:text-sm font-black text-accent mb-1">PHONE</div>
                   <div className="brutalist-text text-foreground text-sm sm:text-base">
-                    +1 (555) 123-4567
+                    +91 72057-92277
                   </div>
                 </div>
 
                 <div>
                   <div className="text-xs sm:text-sm font-black text-accent mb-1">LOCATION</div>
                   <div className="brutalist-text text-foreground text-sm sm:text-base">
-                    New York, NY
+                    GUNUPUR, ODISHA
                   </div>
                 </div>
               </div>

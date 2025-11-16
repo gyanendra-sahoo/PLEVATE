@@ -5,10 +5,10 @@ const CapabilitiesGrid = () => {
   const shouldReduceMotion = useReducedMotion();
 
   const capabilities = [
-    { id: 1, title: "BRAND STRATEGY", description: "Clear positioning that cuts through market noise." },
-    { id: 2, title: "VISUAL IDENTITY", description: "Memorable design systems that demand attention." },
-    { id: 3, title: "DIGITAL EXPERIENCE", description: "Interfaces that convert visitors into customers." },
-    { id: 4, title: "CAMPAIGN CREATIVE", description: "Messages that stick and drive real results." }
+    { id: 1, title: "WEB BUILDING", description: "Crafting Modern, High-Performance Websites That Convert." },
+    { id: 2, title: "APP BUILDING", description: "Custom Mobile Apps Built for Speed, Scale, and User Delight." },
+    { id: 3, title: "DIGITAL MARKETING", description: "Data-Driven Digital Marketing That Accelerates Your Growth." },
+    { id: 4, title: "MAINTENACE", description: "Reliable Maintenance to Keep Your Business Running Smoothly." }
   ];
 
   // Smooth minimal animation
