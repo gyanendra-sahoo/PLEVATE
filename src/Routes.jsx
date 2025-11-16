@@ -21,7 +21,7 @@ const Routes = () => {
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/process" element={<ProcessPage />} />
-        <Route path="/about" element={<About />} />
+        {/* <Route path="/about" element={<About />} /> */}
         <Route path="/case-study" element={<CaseStudyPage />} />
         <Route path="/case-study/:slug" element={<CaseStudyPage />} />
         <Route path="/homepage" element={<Homepage />} />
